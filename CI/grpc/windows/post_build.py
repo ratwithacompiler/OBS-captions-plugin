@@ -6,6 +6,7 @@ sys.path.append(str(Path(__file__).parent.parent.parent))
 os.chdir(Path(__file__).parent.parent)  # everything runs from the variant dir (CI/grpc)
 
 from win_shared import package_zip, get_version_string
+from windows_installer.build_installer import build_installer
 
 
 def main():
@@ -17,6 +18,7 @@ def main():
 	release = ci_root_dir.joinpath("release")
 	installed_dir = ci_root_dir.joinpath("installed")
 	package_zip(release, installed_dir, version)
+	build_installer(release, installed_dir, version)
 
 
 if __name__ == '__main__':
