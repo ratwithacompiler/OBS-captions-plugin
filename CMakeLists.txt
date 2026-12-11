@@ -93,6 +93,14 @@ set(obs_google_caption_plugin_HEADERS
         src/ui/OpenCaptionSettingsWidget.h
         )
 
+if (WIN32)
+    list(APPEND obs_google_caption_plugin_SOURCES
+            src/text_source/text_render_core.cpp
+            src/text_source/gdi_text_renderer.cpp
+            src/text_source/caption_text_source.cpp
+            )
+endif ()
+
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
@@ -173,6 +181,9 @@ if (APPLE)
 endif ()
 
 target_link_libraries(obs_google_caption_plugin PRIVATE caption_stream ${_qt_widgets} OBS::libobs OBS::obs-frontend-api)
+if (WIN32)
+    target_link_libraries(obs_google_caption_plugin PRIVATE gdiplus)
+endif ()
 
 
 #get_property(dirs TARGET obs_google_caption_plugin PROPERTY INCLUDE_DIRECTORIES)

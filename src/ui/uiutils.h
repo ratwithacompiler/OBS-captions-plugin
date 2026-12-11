@@ -6,6 +6,7 @@
 #define OBS_GOOGLE_CAPTION_PLUGIN_UI_UTILS_H
 
 #include "../CaptionPluginManager.h"
+#include "../text_source/caption_text_source.h"
 #include <QComboBox>
 #include "log.h"
 
@@ -72,7 +73,8 @@ static vector<string> get_text_sources() {
         string &source_type = std::get<1>(a_source);
         if (source_type == "text_gdiplus" || source_type == "text_gdiplus_v2"
             || source_type == "text_ft2_source" || source_type == "text_ft2_source_v2"
-            || source_type == "text_pango_source") {
+            || source_type == "text_pango_source"
+            || source_type == CAPTION_TEXT_SOURCE_ID) {
             text_sources.push_back(std::get<0>(a_source));
         }
     }

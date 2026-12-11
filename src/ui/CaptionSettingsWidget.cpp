@@ -179,6 +179,8 @@ CaptionSettingsWidget::CaptionSettingsWidget(const CaptionPluginSettings &latest
     this->verticalLayoutTabTextFiltering->setAlignment(Qt::AlignTop);
     this->updateUi();
 
+    this->captionTextSourceNote->setVisible(obs_source_get_display_name(CAPTION_TEXT_SOURCE_ID) != nullptr);
+
 #if ENABLE_CUSTOM_API_KEY
     this->apiKeyLabel->show();
     this->apiKeyWidget->show();

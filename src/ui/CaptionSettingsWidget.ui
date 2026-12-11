@@ -1223,6 +1223,25 @@ li.checked::marker { content: &quot;\2612&quot;; }
             <number>4</number>
            </property>
            <item>
+            <widget class="QTextBrowser" name="captionTextSourceNote">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>65</height>
+              </size>
+             </property>
+             <property name="plainText">
+              <string>Note: Use a &quot;Caption Text (GDI+)&quot; source since normal text sources can sometimes cause render lag. Add Source → Caption Text (GDI+).</string>
+             </property>
+            </widget>
+           </item>
+           <item>
             <widget class="QScrollArea" name="textOutputsListScrollArea">
              <property name="frameShape">
               <enum>QFrame::NoFrame</enum>

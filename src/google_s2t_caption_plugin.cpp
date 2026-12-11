@@ -36,6 +36,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #include "caption_stream_helper.cpp"
 #include "CaptionPluginManager.h"
 #include "ui/CaptionDock.h"
+#include "text_source/caption_text_source.h"
 
 #include "log.h"
 #include <algorithm>
@@ -414,6 +415,7 @@ bool obs_module_load(void) {
 
     obs_frontend_add_event_callback(obs_event, nullptr);
     obs_frontend_add_save_callback(save_or_load_event_callback, nullptr);
+    caption_text_source_load();
     return true;
 }
 
@@ -423,6 +425,7 @@ void obs_module_post_load(void) {
 
 void obs_module_unload(void) {
     info_log("%s obs_module_unload", VERSION_STRING);
+    caption_text_source_unload();
     captions_log_sink.store(captions_log_stderr_sink, std::memory_order_relaxed);
 }
 
