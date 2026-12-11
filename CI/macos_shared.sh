@@ -28,12 +28,13 @@ function macos_stage_env() {
   echo "CMAKE: $CMAKE"
 }
 
-# expects CWD = CI_build, $VERSION_STRING set
+# expects CWD = CI_build, $ROOT_DIR = the variant dir (CI/http or CI/grpc), $VERSION_STRING set
 function macos_make_release_zip() {
   set -e
 
-  local libfile="libobs_google_caption_plugin.so"
-  cp -v installed/lib/libobs_google_caption_plugin.so "$libfile"
+  local PLUGIN_NAME="captions-plugin-rat"
+  local libfile="$PLUGIN_NAME.so"
+  cp -v "installed/lib/$libfile" "$libfile"
 
   #make rpaths relative, OBS 28+
   otool -L "$libfile"
@@ -47,7 +48,7 @@ function macos_make_release_zip() {
   otool -L "$libfile"
   otool -l "$libfile"
 
-  plugin_dir="cloud-closed-captions.plugin"
+  plugin_dir="$PLUGIN_NAME.plugin"
   if [ -d "$plugin_dir" ]; then
     echo "deleting $plugin_dir"
     rm -rf "$plugin_dir"
@@ -56,7 +57,7 @@ function macos_make_release_zip() {
   mkdir -p "$plugin_dir"
   cd "$plugin_dir"
   mkdir -p Contents/MacOS Contents/Resources
-  cp -v "../$libfile" Contents/MacOS/cloud-closed-captions
+  cp -v "../$libfile" "Contents/MacOS/$PLUGIN_NAME"
 
   cat >Contents/Info.plist <<EOFMARK
 <?xml version="1.0" encoding="UTF-8"?>
@@ -64,9 +65,9 @@ function macos_make_release_zip() {
 <plist version="1.0">
 <dict>
 	<key>CFBundleName</key>
-	<string>cloud-closed-captions</string>
+	<string>$PLUGIN_NAME</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.ratcaptions.cloud-closed-captions</string>
+	<string>com.ratcaptions.$PLUGIN_NAME</string>
 	<key>CFBundleVersion</key>
 	<string></string>
 	<key>CFBundleShortVersionString</key>
@@ -74,7 +75,7 @@ function macos_make_release_zip() {
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleExecutable</key>
-	<string>cloud-closed-captions</string>
+	<string>$PLUGIN_NAME</string>
 	<key>CFBundlePackageType</key>
 	<string>BNDL</string>
 	<key>CFBundleSupportedPlatforms</key>
@@ -88,16 +89,17 @@ function macos_make_release_zip() {
 EOFMARK
   cd ..
 
-  local RELEASE_NAME="Closed_Captions_Plugin__v""$VERSION_STRING""_MacOS"
-  local RELEASE_FOLDER="release/$RELEASE_NAME/"
+  local RELEASE_NAME="$PLUGIN_NAME-$VERSION_STRING-macos"
+  local RELEASE_FOLDER="release/$RELEASE_NAME"
 
+  rm -rf "$RELEASE_FOLDER" "$RELEASE_FOLDER.zip"
   mkdir -p "$RELEASE_FOLDER"
-  mv -vn "$plugin_dir" "$RELEASE_FOLDER/"
+  mv -v "$plugin_dir" "$RELEASE_FOLDER/"
+  cp -v "$ROOT_DIR"/../release_files/macos/Readme.md "$RELEASE_FOLDER"
 
-  cd release
-  zip -r "$RELEASE_NAME".zip "$RELEASE_NAME"
-  find .
-  cd ..
+  (cd "$RELEASE_FOLDER" && zip -r "../$RELEASE_NAME.zip" .)
+  unzip -l "$RELEASE_FOLDER.zip"
+  (cd release && find .)
 
   du -chd1 && df -lh
   ls -l "$RELEASE_FOLDER"

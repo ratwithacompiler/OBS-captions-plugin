@@ -116,6 +116,7 @@ add_library(obs_google_caption_plugin MODULE
         ${obs_google_caption_plugin_SOURCES}
         ${obs_QRC_SOURCES}
         )
+set_target_properties(obs_google_caption_plugin PROPERTIES OUTPUT_NAME "captions-plugin-rat" PREFIX "")
 
 if (WIN32 AND NOT BUILD_SHARED_LIBS)
     message(BUILD_SHARED_LIBS: setting win flags)

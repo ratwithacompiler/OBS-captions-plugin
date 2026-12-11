@@ -41,22 +41,28 @@ def get_version_string(cmakelists: Path):
 	return version
 
 
+PLUGIN_NAME = "captions-plugin-rat"
+
+
 def package_zip(release: Path, installed_dir: Path, version: str):
-	release.mkdir(parents = True, exist_ok = True)
+	release_name = f"{PLUGIN_NAME}-{version}-windows"
+	staging = release.joinpath(release_name)
+	zip_path = release.joinpath(f"{release_name}.zip")
+	if staging.exists():
+		shutil.rmtree(staging)
+	if zip_path.exists():
+		zip_path.unlink()
 
-	obs_plugin = release.joinpath(rf"Closed_Captions_Plugin__v{version}_Windows\obs-plugins")
-	print(f"obs_plugin plugin path: {obs_plugin}")
-	obs_plugin.mkdir(parents = True, exist_ok = True)
+	plugin_dir = staging.joinpath(PLUGIN_NAME)
+	plugin_dir.mkdir(parents = True)
 
-	obs_plugin_64bit = obs_plugin.joinpath("64bit")
-	obs_plugin_64bit.mkdir(exist_ok = True)
+	plugin_dll = installed_dir.joinpath("lib", f"{PLUGIN_NAME}.dll")
+	print(f"copying  {plugin_dll!r} -> {plugin_dir!r}")
+	shutil.copy(plugin_dll, plugin_dir)
+	shutil.copy(Path(__file__).parent.joinpath("release_files", "windows", "Readme.md"), staging)
 
-	plugin_dll = installed_dir.joinpath(r"lib\obs_google_caption_plugin.dll")
-	print(f"copying  {plugin_dll!r} -> {obs_plugin_64bit!r}")
-	shutil.copy(plugin_dll, obs_plugin_64bit)
-
-	check_call(["7z", "a", "-r", release.joinpath(rf"Closed_Captions_Plugin__v{version}_Windows.zip"), obs_plugin.parent])
-	check_call(["7z", "a", "-r", release.joinpath(rf"Closed_Captions_Plugin__v{version}_Windows_plugins.zip"), obs_plugin])
+	check_call(["7z", "a", "-r", str(zip_path), PLUGIN_NAME, "Readme.md"], cwd = staging)
+	check_call(["7z", "l", str(zip_path)])
 
 
 def get_google_api_key_arg():

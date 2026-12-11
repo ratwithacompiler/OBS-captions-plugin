@@ -147,7 +147,7 @@ jobs:
       - name: Publish artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Closed_Captions_Plugin__Release_${{ matrix.artifact_os }}_${{ matrix.variant }}
+          name: captions-plugin-rat-${{ matrix.artifact_os }}-${{ matrix.variant }}
           path: ${{ matrix.workdir }}/CI_build/release/
           if-no-files-found: error
 

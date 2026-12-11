@@ -144,7 +144,7 @@ void setup_UI() {
         return;
 
     debug_log("setup_UI()");
-    QAction *action = (QAction *) obs_frontend_add_tools_menu_qaction("Cloud Closed Captions");
+    QAction *action = (QAction *) obs_frontend_add_tools_menu_qaction("Captions plugin by Rat");
     action->connect(action, &QAction::triggered, &closed_caption_tool_menu_clicked);
 
     setup_dock();
@@ -433,6 +433,6 @@ MODULE_EXPORT const char *obs_module_description(void)
 
 MODULE_EXPORT const char *obs_module_name(void)
 {
-    return "Cloud Closed Captions";
+    return "Captions plugin by Rat";
 }
 
